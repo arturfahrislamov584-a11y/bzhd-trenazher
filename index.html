@@ -293,6 +293,7 @@
       <p class="qtext" id="c2Prompt" tabindex="-1"></p>
       <img class="c2-diagram hidden" id="c2Diagram" alt="">
       <form id="c2Form">
+        <p class="ctrl-lead hidden" id="c2Keys">1–3 — выбрать вариант, Enter — проверить и перейти дальше.</p>
         <div id="c2Options" role="group" aria-labelledby="c2Prompt"></div>
         <textarea id="c2Answer" class="answer-input c2-answer hidden" rows="4" placeholder="Напиши ответ своими словами" aria-labelledby="c2Prompt"></textarea>
         <button class="btn-primary" id="c2Check" type="submit">Проверить</button>
@@ -1877,7 +1878,7 @@ ctrlQuizEl.addEventListener('keydown',function(e){
 });
 
 document.addEventListener('keydown',function(e){
-  if(e.ctrlKey || e.altKey || e.metaKey) return;
+  if(e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey) return;
   const t=e.target;
   if(t && (t.tagName==='BUTTON' || t.tagName==='TEXTAREA' || t.tagName==='INPUT' || t.id==='ctrlAnswer')) return;
 
@@ -5324,7 +5325,8 @@ marksDeleteSelBtn.addEventListener('click',function(){
       ui.Diagram.alt = q.pictureAlt || 'Схема ' + (q.diagram === 'supply' ? 'приточной' : 'вытяжной') + ' вентиляции с номерами элементов';
     }
     ui.Options.replaceChildren();
-    for (const option of row.options) {
+    ui.Keys.classList.toggle('hidden', q.type !== 'choice');
+    for (const [optionIndex, option] of row.options.entries()) {
       const label = document.createElement('label');
       label.className = 'opt';
       const input = document.createElement('input');
@@ -5334,7 +5336,7 @@ marksDeleteSelBtn.addEventListener('click',function(){
       input.checked = row.draft === option;
       input.disabled = row.revealed;
       input.addEventListener('change', () => { row.draft = option; ui.Check.disabled = false; });
-      label.append(input, option);
+      label.append(input, (optionIndex + 1) + '. ' + option);
       ui.Options.append(label);
     }
     ui.Answer.classList.toggle('hidden', q.type !== 'written');
@@ -5369,6 +5371,25 @@ marksDeleteSelBtn.addEventListener('click',function(){
   ui.Answer.addEventListener('input', () => {
     rows[index].draft = ui.Answer.value;
     ui.Check.disabled = !ui.Answer.value.trim();
+  });
+  ui.Question.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.isComposing || event.repeat ||
+        event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+    const row = rows[index];
+    if (row.q.type !== 'choice') return;
+
+    if (/^[1-3]$/.test(event.key) && !row.revealed) {
+      const option = ui.Options.children[Number(event.key) - 1]?.querySelector('input');
+      if (!option) return;
+      event.preventDefault();
+      option.click();
+      return;
+    }
+
+    if (event.key !== 'Enter' || event.target.closest('button')) return;
+    event.preventDefault();
+    if (row.revealed) ui.Next.click();
+    else if (!ui.Check.disabled) ui.Form.requestSubmit(ui.Check);
   });
   ui.Form.addEventListener('submit', event => {
     event.preventDefault();
