@@ -199,6 +199,13 @@
   .theory-body h3:first-child{margin-top:0;}
   .theory-body .theory-topic{font-size:19px;}
   .theory-body .theory-priority{color:#8a5900;}
+  .theory-body .theory-group{margin-top:24px;}
+  .theory-body .theory-group h4{color:#8a5900; font-size:15px; margin:16px 0 8px;}
+  .theory-table{overflow-x:auto; margin:0 0 12px;}
+  .theory-table table{width:100%; min-width:360px; border-collapse:collapse; font-size:13.5px;}
+  .theory-table th,.theory-table td{border:1px solid var(--border); text-align:left; padding:8px; vertical-align:top;}
+  .theory-table thead th{background:var(--panel2);}
+  .theory-table tbody th{font-weight:600;}
   .theory-body figure{margin:12px 0;}
   .theory-body figure img{display:block; max-width:100%; max-height:310px; object-fit:contain; object-position:left; background:#fff; border:1px solid var(--border);}
   .theory-body figcaption{font-size:13px; line-height:1.5; color:var(--muted); margin-top:4px;}
@@ -433,6 +440,7 @@
       <h2>Теория по лекциям</h2>
       <p class="theory-lead">Теория ко второй контрольной по презентациям. Значком «!» отмечены важные темы.</p>
       <div class="theory-tabs" id="theoryTabs">
+        <button type="button" data-tab="important" aria-pressed="false">Важное (!)</button>
         <button type="button" data-tab="4" aria-pressed="false">Вентиляция</button>
         <button type="button" data-tab="5" aria-pressed="false">Производственное освещение</button>
         <button type="button" data-tab="6" aria-pressed="false">Шум</button>
@@ -443,6 +451,34 @@
       </div>
       <div class="theory-body" id="theoryBody"></div>
     </div>
+
+  <template id="theory-lecture-important">
+    <h3 class="theory-topic">Важное ко второй контрольной</h3>
+    <h3>Единицы измерения</h3>
+    <div class="theory-table" tabindex="0" role="region" aria-label="Единицы измерения">
+      <table>
+        <thead><tr><th scope="col">Тема</th><th scope="col">Величина</th><th scope="col">Единица</th></tr></thead>
+        <tbody>
+          <tr><td>Освещение</td><th scope="row">Световой поток Φ</th><td>лм (люмен)</td></tr>
+          <tr><td>Освещение</td><th scope="row">Сила света J</th><td>кд (кандела)</td></tr>
+          <tr><td>Освещение</td><th scope="row">Освещённость E</th><td>лк (люкс), 1 лк = 1 лм/м²</td></tr>
+          <tr><td>Освещение</td><th scope="row">Яркость L</th><td>кд/м²</td></tr>
+          <tr><td>Освещение</td><th scope="row">Коэффициент отражения ρ</th><td>Без единицы, отношение потоков</td></tr>
+          <tr><td>Освещение</td><th scope="row">Телесный угол ω</th><td>ср (стерадиан)</td></tr>
+          <tr><td>Освещение</td><th scope="row">Площадь освещаемой поверхности S</th><td>м²</td></tr>
+          <tr><td>Шум и инфразвук</td><th scope="row">Звуковое давление P</th><td>Па, 1 Па = 1 Н/м²</td></tr>
+          <tr><td>Шум и инфразвук</td><th scope="row">Уровень звука L</th><td>дБ (децибел)</td></tr>
+          <tr><td>Шум и инфразвук</td><th scope="row">Частота f</th><td>Гц (герц), 1 кГц = 1000 Гц</td></tr>
+          <tr><td>Вибрация</td><th scope="row">Амплитуда виброперемещения Xₐ</th><td>м</td></tr>
+          <tr><td>Вибрация</td><th scope="row">Период колебаний T</th><td>с</td></tr>
+          <tr><td>Вибрация</td><th scope="row">Частота колебаний f</th><td>Гц</td></tr>
+          <tr><td>Вибрация</td><th scope="row">Виброскорость Vₐ</th><td>м/с</td></tr>
+          <tr><td>Вибрация</td><th scope="row">Виброускорение aₐ</th><td>м/с²</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Порог слышимости и болевой порог в лекции приведены в <strong>паскалях</strong>. Изменение уровня шума и значения 5, 10–15 и 150 в отмеченных темах выражены в <strong>децибелах</strong>. Длительность сигнала выражают в секундах, а время восстановления слуха — в минутах.</p>
+  </template>
   <template id="theory-lecture-4">
     <h3 class="theory-topic">Вентиляция</h3>
     <h3>Назначение и классификация · слайды 1–4</h3>
@@ -553,10 +589,12 @@
   </template>
   <template id="theory-lecture-9">
     <h3 class="theory-topic">Вибрация</h3>
-    <h3 class="theory-priority">! Определение и основные параметры · слайды 1–5</h3>
+    <h3 class="theory-priority">! Определение вибрации · слайд 1</h3>
     <p><strong>Вибрация</strong> — механическое колебательное движение. Простейший вид — гармоническое (синусоидальное) колебание.</p>
+    <h3>Источники и воспринимаемые частоты · слайды 2–4</h3>
     <p>Производственная вибрация возникает при дисбалансе вращающихся частей, возвратно-поступательном движении и ударах. Примеры — металлообрабатывающие станки, механизированный инструмент и строительная техника.</p>
     <p>При непосредственном контакте колебания в диапазоне 12–8000 Гц воспринимаются как вибрация. Ниже 12 Гц — как отдельные толчки всем телом.</p>
+    <h3 class="theory-priority">! Основные параметры вибрации · слайд 5</h3>
     <p>Параметры — амплитуда виброперемещения Xₐ (м), период T (с), частота f (Гц), виброскорость Vₐ = 2πfXₐ (м/с), виброускорение aₐ = (2πf)²Xₐ (м/с²).</p>
     <h3>Пути передачи и координаты · слайды 6–9</h3>
     <p><strong>Локальная</strong> вибрация передаётся преимущественно через руки. <strong>Общая</strong> — через опорные поверхности, например пол или сиденье.</p>
@@ -1880,9 +1918,34 @@ const theoryBody=document.getElementById('theoryBody');
 const theoryTabsEl=document.getElementById('theoryTabs');
 let theoryPictures;
 
+function theoryImportantContent(template){
+  const content = template.content.cloneNode(true);
+  for (const button of theoryTabsEl.querySelectorAll('button:not([data-tab="important"])')) {
+    const lecture = document.getElementById('theory-lecture-' + button.dataset.tab).content;
+    const marked = lecture.querySelectorAll('.theory-priority');
+    if (!marked.length) continue;
+    const group = document.createElement('section');
+    group.className = 'theory-group';
+    const title = document.createElement('h3');
+    title.textContent = button.textContent;
+    group.append(title);
+    for (const heading of marked) {
+      const subsection = document.createElement('h4');
+      subsection.textContent = heading.textContent;
+      group.append(subsection);
+      for (let item = heading.nextElementSibling; item && item.tagName !== 'H3'; item = item.nextElementSibling) {
+        group.append(item.cloneNode(true));
+      }
+    }
+    content.append(group);
+  }
+  return content;
+}
+
 function theoryRender(part){
   const template = document.getElementById('theory-lecture-' + part);
-  theoryBody.replaceChildren(template.content.cloneNode(true));
+  const content = part === 'important' ? theoryImportantContent(template) : template.content.cloneNode(true);
+  theoryBody.replaceChildren(content);
   theoryPictures ??= JSON.parse(document.getElementById('controlTwoPictures').textContent);
   for (const img of theoryBody.querySelectorAll('[data-theory-picture]')) {
     img.src = theoryPictures[img.dataset.theoryPicture];
